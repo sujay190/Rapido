@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rapido — Ride-Hailing & Bike Taxi Web Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --rapido-yellow: #F9C935;
@@ -40,7 +38,6 @@
       flex-direction: column;
     }
 
-    /* Top Navbar */
     header {
       background: var(--rapido-dark);
       color: #FFFFFF;
@@ -94,7 +91,6 @@
       background: var(--success);
     }
 
-    /* Main Container */
     main {
       max-width: 1060px;
       width: 100%;
@@ -149,7 +145,6 @@
       font-weight: 800;
     }
 
-    /* Form Controls */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -176,8 +171,7 @@
       letter-spacing: 0.4px;
     }
 
-    select,
-    input {
+    select, input {
       width: 100%;
       padding: 0.8rem 0.95rem;
       border-radius: 12px;
@@ -189,15 +183,13 @@
       transition: all 0.2s ease;
     }
 
-    select:focus,
-    input:focus {
+    select:focus, input:focus {
       outline: none;
       border-color: var(--rapido-dark);
       background: #FFFFFF;
       box-shadow: 0 0 0 4px rgba(249, 201, 53, 0.25);
     }
 
-    /* Vehicle Selector Cards */
     .vehicle-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -254,13 +246,12 @@
       color: var(--rapido-dark);
     }
 
-    /* Buttons */
     .btn {
       width: 100%;
       padding: 0.95rem 1.25rem;
       border: none;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -268,6 +259,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -281,13 +273,33 @@
       transform: translateY(-1px);
     }
 
-    /* Ride Summary & Captain Banner */
+    .btn-dark {
+      background: var(--rapido-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #232836;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--rapido-dark);
+      border: 2px solid var(--rapido-dark);
+    }
+
+    .btn-outline:hover {
+      background: #FFFBEB;
+      transform: translateY(-1px);
+    }
+
     .summary-box {
       background: var(--rapido-dark);
       color: #FFFFFF;
       border-radius: 16px;
       padding: 1.25rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .summary-row {
@@ -316,7 +328,6 @@
       letter-spacing: 1.5px;
     }
 
-    /* Payment Options */
     .payment-options {
       display: flex;
       flex-direction: column;
@@ -398,7 +409,6 @@
       background: var(--rapido-dark);
     }
 
-    /* Dynamic Payment Details Box */
     .pay-details-panel {
       background: #F8FAFC;
       border: 1.5px solid var(--border);
@@ -416,16 +426,15 @@
       display: none;
     }
 
-    /* Terminal Payment Done Screen */
     .payment-done-screen {
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 1.25rem 0.5rem;
       animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .check-ring {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: var(--success-bg);
       color: var(--success);
@@ -433,37 +442,38 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.25rem;
-      margin: 0 auto 1rem;
+      font-size: 2.1rem;
+      margin: 0 auto 0.9rem;
       box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
     }
 
     .done-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .done-subtitle {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 1.35rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
     }
 
     .receipt-card {
       background: #F8FAFC;
       border: 1.5px dashed #CBD5E1;
       border-radius: 14px;
-      padding: 1.1rem;
+      padding: 1rem;
       text-align: left;
       font-size: 0.88rem;
+      margin-bottom: 1.2rem;
     }
 
     .receipt-line {
       display: flex;
       justify-content: space-between;
-      padding: 0.38rem 0;
+      padding: 0.35rem 0;
       border-bottom: 1px solid #E2E8F0;
     }
 
@@ -472,7 +482,19 @@
       font-weight: 800;
       font-size: 1rem;
       color: var(--success);
-      padding-top: 0.6rem;
+      padding-top: 0.55rem;
+    }
+
+    .tracker-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 540px) {
+      .tracker-actions {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hidden {
@@ -487,31 +509,16 @@
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.94);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
-
 <body>
 
   <header>
@@ -526,12 +533,11 @@
   </header>
 
   <main>
-    <!-- LEFT COLUMN: Route & Vehicle Selection -->
+    <!-- LEFT COLUMN: Accurate Route Distance & Vehicle Fare Selection -->
     <section class="card" id="bookingPanel">
       <div class="step-header">
         <div class="step-title"><span class="step-num">1</span> Plan Your Ride</div>
-        <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);" id="distanceTag">Distance: 11.5
-          km</span>
+        <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);" id="distanceTag">Road Distance: 15.6 km</span>
       </div>
 
       <div class="grid-2">
@@ -570,21 +576,21 @@
           <div class="v-icon">🏍️</div>
           <div class="v-name">Bike Taxi</div>
           <div class="v-eta">2 mins away</div>
-          <div class="v-price" id="price-Bike">₹95.50</div>
+          <div class="v-price" id="price-Bike">₹124.20</div>
         </div>
 
         <div class="vehicle-card" id="card-Auto" onclick="selectVehicle('Auto')">
           <div class="v-icon">🛺</div>
           <div class="v-name">Rapido Auto</div>
           <div class="v-eta">4 mins away</div>
-          <div class="v-price" id="price-Auto">₹168.00</div>
+          <div class="v-price" id="price-Auto">₹217.20</div>
         </div>
 
         <div class="vehicle-card" id="card-Cab" onclick="selectVehicle('Cab')">
           <div class="v-icon">🚖</div>
           <div class="v-name">Rapido Cab</div>
           <div class="v-eta">5 mins away</div>
-          <div class="v-price" id="price-Cab">₹257.00</div>
+          <div class="v-price" id="price-Cab">₹330.80</div>
         </div>
       </div>
 
@@ -607,21 +613,19 @@
         </div>
         <div class="summary-row">
           <span>Total Payable Fare</span>
-          <span id="sumFare">₹95.50</span>
+          <span id="sumFare">₹124.20</span>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: Payment Selection -> Necessary Info -> Terminal Payment Done Screen -->
+    <!-- RIGHT COLUMN: Payment Selection -> Necessary Info -> Payment Done + Separate-Tab Trackers -->
     <section class="card" id="paymentCard">
-      <!-- Active Payment Selection View -->
       <div id="paymentSelectionView">
         <div class="step-header">
           <div class="step-title"><span class="step-num">2</span> Choose Payment Method</div>
         </div>
 
         <div class="payment-options">
-          <!-- Option 1: UPI / Wallet -->
           <div class="pay-option" id="opt-upi" onclick="choosePaymentMethod('upi')">
             <div class="pay-left">
               <div class="pay-icon">📱</div>
@@ -633,7 +637,6 @@
             <div class="radio-circle"></div>
           </div>
 
-          <!-- Option 2: Credit / Debit Card -->
           <div class="pay-option" id="opt-card" onclick="choosePaymentMethod('card')">
             <div class="pay-left">
               <div class="pay-icon">💳</div>
@@ -645,7 +648,6 @@
             <div class="radio-circle"></div>
           </div>
 
-          <!-- Option 3: Net Banking -->
           <div class="pay-option" id="opt-netbanking" onclick="choosePaymentMethod('netbanking')">
             <div class="pay-left">
               <div class="pay-icon">🏦</div>
@@ -657,7 +659,6 @@
             <div class="radio-circle"></div>
           </div>
 
-          <!-- Option 4: Cash to Captain -->
           <div class="pay-option" id="opt-cash" onclick="choosePaymentMethod('cash')">
             <div class="pay-left">
               <div class="pay-icon">💵</div>
@@ -670,9 +671,7 @@
           </div>
         </div>
 
-        <!-- Dynamic Input Fields Based on Chosen Payment Method -->
         <div id="dynamicPaymentInputs" class="pay-details-panel hidden">
-          <!-- UPI Fields -->
           <div id="fields-upi" class="hidden">
             <div class="form-group" style="margin-bottom:0;">
               <label for="upiInput">Enter Your UPI ID</label>
@@ -680,7 +679,6 @@
             </div>
           </div>
 
-          <!-- Card Fields -->
           <div id="fields-card" class="hidden">
             <div class="form-group">
               <label for="cardNumInput">12-Digit Card Number</label>
@@ -698,7 +696,6 @@
             </div>
           </div>
 
-          <!-- Net Banking Fields -->
           <div id="fields-netbanking" class="hidden">
             <div class="form-group" style="margin-bottom:0;">
               <label for="bankSelect">Select Your Bank</label>
@@ -712,11 +709,9 @@
             </div>
           </div>
 
-          <!-- Cash Confirmation Note -->
           <div id="fields-cash" class="hidden">
             <p style="font-size:0.88rem; font-weight:600; color:var(--text-main);">
-              Please keep exact change of <strong id="cashExactAmount">₹95.50</strong> ready to hand over to Captain
-              <strong id="cashCaptainName">Ramesh Kumar</strong> upon reaching your destination.
+              Please keep exact change of <strong id="cashExactAmount">₹124.20</strong> ready to hand over to Captain <strong id="cashCaptainName">Ramesh Kumar</strong> upon reaching your destination.
             </p>
           </div>
 
@@ -724,15 +719,15 @@
         </div>
 
         <button class="btn btn-primary" id="payNowBtn" onclick="completePayment()">
-          Confirm & Pay <span id="btnFareLabel">₹95.50</span>
+          Confirm & Pay <span id="btnFareLabel">₹124.20</span>
         </button>
       </div>
 
-      <!-- TERMINAL SCREEN: Payment Done (Stops here without proceeding further) -->
+      <!-- Payment Done Screen + Separate-Tab Tracking Buttons -->
       <div id="paymentDoneScreen" class="payment-done-screen hidden">
         <div class="check-ring">✓</div>
         <h2 class="done-title">Payment Done!</h2>
-        <p class="done-subtitle">Your fare payment has been verified and settled successfully.</p>
+        <p class="done-subtitle">Payment verified. Open live tracking systems in separate tabs below.</p>
 
         <div class="receipt-card">
           <div class="receipt-line">
@@ -761,8 +756,17 @@
           </div>
           <div class="receipt-line">
             <span>Amount Paid</span>
-            <span id="doneAmount">₹95.50</span>
+            <span id="doneAmount">₹124.20</span>
           </div>
+        </div>
+
+        <div class="tracker-actions">
+          <a id="captainTrackerLink" href="captain-tracking.html" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+            Captain Tracking ↗
+          </a>
+          <a id="rideTrackerLink" href="ride-tracking.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Ride Tracking ↗
+          </a>
         </div>
       </div>
     </section>
@@ -773,25 +777,43 @@
   </footer>
 
   <script>
-    const CAPTAINS = {
-      Bike: { id: "CAP-101", name: "Ramesh Kumar", vehicleNo: "KA-04-HB-4512", rating: "4.8★" },
-      Auto: { id: "CAP-202", name: "Suresh Gowda", vehicleNo: "KA-02-AD-8821", rating: "4.7★" },
-      Cab: { id: "CAP-303", name: "Mahesh Babu", vehicleNo: "KA-05-MN-1920", rating: "4.9★" }
+    // Real-world Bengaluru coordinates (lat, lng) for accurate Haversine * road factor distance
+    const LOCATIONS = {
+      Peenya:       { lat: 13.0285, lng: 77.5197 },
+      Majestic:     { lat: 12.9767, lng: 77.5713 },
+      Indiranagar:  { lat: 12.9784, lng: 77.6408 },
+      Koramangala:  { lat: 12.9352, lng: 77.6245 },
+      Whitefield:   { lat: 12.9698, lng: 77.7499 },
+      Yeshwanthpur: { lat: 13.0280, lng: 77.5540 },
+      "MG Road":    { lat: 12.9756, lng: 77.6066 }
     };
+
+    const CAPTAINS = {
+      Bike: { id: "CAP-101", name: "Ramesh Kumar", vehicleNo: "KA-04-HB-4512", rating: "4.8★", phone: "+91 98451 22101" },
+      Auto: { id: "CAP-202", name: "Suresh Gowda", vehicleNo: "KA-02-AD-8821", rating: "4.7★", phone: "+91 98452 33202" },
+      Cab:  { id: "CAP-303", name: "Mahesh Babu",  vehicleNo: "KA-05-MN-1920", rating: "4.9★", phone: "+91 98453 44303" }
+    };
+
+    const ROAD_FACTOR = 1.32; // Accounts for arterial road routing in Bengaluru
 
     let selectedVehicle = "Bike";
     let selectedPaymentMode = null;
-    let currentDistance = 11.5;
-    let currentFares = { Bike: 95.50, Auto: 168.00, Cab: 257.00 };
+    let currentDistance = 15.6;
+    let currentFares = { Bike: 124.20, Auto: 217.20, Cab: 330.80 };
     let currentRideId = "RPD-4182";
 
-    function javaHashCode(str) {
-      let hash = 0;
-      for (let i = 0; i < str.length; i++) {
-        hash = ((hash << 5) - hash) + str.charCodeAt(i);
-        hash |= 0;
-      }
-      return hash;
+    function computeRoadDistanceKm(a, b) {
+      const p1 = LOCATIONS[a];
+      const p2 = LOCATIONS[b];
+      const R = 6371;
+      const toRad = deg => (deg * Math.PI) / 180;
+      const dLat = toRad(p2.lat - p1.lat);
+      const dLng = toRad(p2.lng - p1.lng);
+      const h =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(p1.lat)) * Math.cos(toRad(p2.lat)) * Math.sin(dLng / 2) ** 2;
+      const straightKm = 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      return Math.round(straightKm * ROAD_FACTOR * 10) / 10;
     }
 
     function recalculateRide() {
@@ -805,16 +827,16 @@
       }
       errEl.style.display = "none";
 
-      currentDistance = (Math.abs(javaHashCode(pickup) - javaHashCode(drop)) % 12) + 3.5;
+      currentDistance = computeRoadDistanceKm(pickup, drop);
       currentFares.Bike = Math.round((15.0 + currentDistance * 7.0) * 100) / 100;
       currentFares.Auto = Math.round((30.0 + currentDistance * 12.0) * 100) / 100;
-      currentFares.Cab = Math.round((50.0 + currentDistance * 18.0) * 100) / 100;
-      currentRideId = "RPD-" + (1000 + (Math.abs(javaHashCode(pickup + drop)) % 9000));
+      currentFares.Cab  = Math.round((50.0 + currentDistance * 18.0) * 100) / 100;
+      currentRideId = "RPD-" + Math.abs(Math.round((LOCATIONS[pickup].lat + LOCATIONS[drop].lng) * 1000) % 9000 + 1000);
 
-      document.getElementById("distanceTag").textContent = `Distance: ${currentDistance.toFixed(1)} km`;
+      document.getElementById("distanceTag").textContent = `Road Distance: ${currentDistance.toFixed(1)} km`;
       document.getElementById("price-Bike").textContent = `₹${currentFares.Bike.toFixed(2)}`;
       document.getElementById("price-Auto").textContent = `₹${currentFares.Auto.toFixed(2)}`;
-      document.getElementById("price-Cab").textContent = `₹${currentFares.Cab.toFixed(2)}`;
+      document.getElementById("price-Cab").textContent  = `₹${currentFares.Cab.toFixed(2)}`;
 
       updateSummaryUI();
     }
@@ -850,6 +872,32 @@
       });
       document.getElementById("dynamicPaymentInputs").classList.remove("hidden");
       document.getElementById("paymentValidationError").style.display = "none";
+    }
+
+    function buildTrackerQuery(txId, modeSummary) {
+      const pickup = document.getElementById("pickupSelect").value;
+      const drop = document.getElementById("dropSelect").value;
+      const cap = CAPTAINS[selectedVehicle];
+      const fare = currentFares[selectedVehicle].toFixed(2);
+
+      const params = new URLSearchParams({
+        rideId: currentRideId,
+        passenger: "Sujay D",
+        pickup,
+        drop,
+        distance: currentDistance.toFixed(1),
+        vehicle: selectedVehicle,
+        vehicleNo: cap.vehicleNo,
+        captainId: cap.id,
+        captainName: cap.name,
+        captainRating: cap.rating,
+        captainPhone: cap.phone,
+        otp: "4829",
+        fare,
+        txId,
+        mode: modeSummary
+      });
+      return params.toString();
     }
 
     function completePayment() {
@@ -909,12 +957,18 @@
       const drop = document.getElementById("dropSelect").value;
       const fare = currentFares[selectedVehicle].toFixed(2);
       const cap = CAPTAINS[selectedVehicle];
+      const txId = "TXN-" + Math.floor(100000 + Math.random() * 900000);
 
-      document.getElementById("doneTxId").textContent = "TXN-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("doneTxId").textContent = txId;
       document.getElementById("doneRoute").textContent = `${currentRideId} (${pickup} → ${drop})`;
       document.getElementById("doneCaptain").textContent = `${selectedVehicle} • ${cap.name}`;
       document.getElementById("doneMode").textContent = modeSummary;
       document.getElementById("doneAmount").textContent = `₹${fare}`;
+
+      // Configure separate-tab links for Captain Tracking and Ride Tracking
+      const query = buildTrackerQuery(txId, modeSummary);
+      document.getElementById("captainTrackerLink").href = `captain-tracking.html?${query}`;
+      document.getElementById("rideTrackerLink").href = `ride-tracking.html?${query}`;
 
       document.getElementById("pickupSelect").disabled = true;
       document.getElementById("dropSelect").disabled = true;
@@ -929,5 +983,4 @@
     recalculateRide();
   </script>
 </body>
-
 </html>
