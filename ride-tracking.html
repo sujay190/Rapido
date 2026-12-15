@@ -1,126 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ride Tracking System — Rapido</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    body {
-      background: #F6F8FC;
-      color: #14171F;
-      min-height: 100vh;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #F6F8FC; color: #14171F; min-height: 100vh; }
     header {
-      background: #14171F;
-      color: #FFFFFF;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #14171F; color: #FFFFFF; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    .badge {
-      background: #F9C935;
-      color: #14171F;
-      font-weight: 800;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-    }
-
+    .badge { background: #F9C935; color: #14171F; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px; }
+    .container { max-width: 820px; margin: 2rem auto; padding: 0 1.25rem; }
     .card {
-      background: #FFFFFF;
-      border-radius: 20px;
-      padding: 1.75rem;
-      box-shadow: 0 12px 32px rgba(20, 23, 31, 0.06);
-      border: 1px solid #E2E8F0;
+      background: #FFFFFF; border-radius: 20px; padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(20, 23, 31, 0.06); border: 1px solid #E2E8F0;
     }
-
     .route-banner {
-      background: #14171F;
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      background: #14171F; color: #FFFFFF; border-radius: 16px; padding: 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
       margin: 1rem 0 1.25rem;
     }
+    .route-points { font-size: 1.15rem; font-weight: 800; color: #F9C935; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr; } }
+    .meta-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1rem; }
+    .meta-label { font-size: 0.75rem; text-transform: uppercase; color: #64748B; font-weight: 700; }
+    .meta-val { font-size: 1rem; font-weight: 800; margin-top: 0.25rem; }
+    .progress-track { background: #E2E8F0; height: 10px; border-radius: 999px; overflow: hidden; margin: 0.75rem 0; }
+    .progress-fill { background: #10B981; height: 100%; width: 25%; transition: width 0.6s ease; }
 
-    .route-points {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #F9C935;
+    /* Rating Pop-up Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 23, 31, 0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 1000; backdrop-filter: blur(4px);
     }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF; border-radius: 22px; max-width: 430px; width: 100%;
+      padding: 1.85rem; text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    @media (max-width: 640px) {
-      .meta-grid {
-        grid-template-columns: 1fr;
-      }
+    .modal-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .modal-sub { font-size: 0.9rem; color: #64748B; margin-bottom: 1.25rem; }
+    .star-row { display: flex; justify-content: center; gap: 0.55rem; margin-bottom: 1rem; }
+    .star-btn {
+      font-size: 2.15rem; background: #F8FAFC; border: 2px solid #E2E8F0;
+      border-radius: 12px; width: 52px; height: 52px; cursor: pointer;
+      color: #CBD5E1; transition: all 0.15s ease;
     }
-
-    .meta-box {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 1rem;
+    .star-btn.active {
+      color: #F59E0B; border-color: #F9C935; background: #FFFBEB; transform: scale(1.06);
     }
-
-    .meta-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: #64748B;
-      font-weight: 700;
+    .feedback-input {
+      width: 100%; padding: 0.75rem 0.9rem; border-radius: 12px;
+      border: 1.5px solid #E2E8F0; font-size: 0.9rem; margin-bottom: 1rem;
     }
-
-    .meta-val {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 0.25rem;
+    .feedback-input:focus { outline: none; border-color: #14171F; }
+    .rating-err { color: #EF4444; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.75rem; display: none; }
+    .submit-btn {
+      width: 100%; padding: 0.95rem; border: none; border-radius: 14px;
+      background: #F9C935; color: #14171F; font-size: 1rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(249, 201, 53, 0.35);
     }
-
-    .progress-track {
-      background: #E2E8F0;
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.75rem 0;
-    }
-
-    .progress-fill {
-      background: #10B981;
-      height: 100%;
-      width: 25%;
-      transition: width 0.6s ease;
+    .submit-btn:hover { background: #E0B01E; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
 </head>
-
 <body>
   <header>
     <div><span class="badge">rapido</span> <strong style="margin-left:0.5rem;">Ride Tracking System</strong></div>
@@ -148,9 +101,7 @@
           <span id="tripStageLabel">Trip Stage: OTP Verified — Heading Toward Drop</span>
           <span id="tripPctLabel">25% Completed</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="tripBar"></div>
-        </div>
+        <div class="progress-track"><div class="progress-fill" id="tripBar"></div></div>
       </div>
 
       <div class="meta-grid">
@@ -170,30 +121,88 @@
     </div>
   </div>
 
+  <!-- Pop-Up Rating Modal after Ride Finishes -->
+  <div class="modal-backdrop" id="ratingModal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem; margin-bottom:0.4rem;">🏁</div>
+      <h2 class="modal-title">Ride Finished!</h2>
+      <p class="modal-sub" id="modalCapText">How was your ride with Captain Ramesh Kumar?</p>
+
+      <div class="star-row" id="starRow">
+        <button type="button" class="star-btn" onclick="setRating(1)">★</button>
+        <button type="button" class="star-btn" onclick="setRating(2)">★</button>
+        <button type="button" class="star-btn" onclick="setRating(3)">★</button>
+        <button type="button" class="star-btn" onclick="setRating(4)">★</button>
+        <button type="button" class="star-btn" onclick="setRating(5)">★</button>
+      </div>
+
+      <input type="text" id="feedbackText" class="feedback-input" placeholder="Add a quick compliment (optional)..." />
+      <p id="ratingErr" class="rating-err">Please select a star rating from 1 to 5.</p>
+
+      <button type="button" class="submit-btn" onclick="submitRatingAndExit()">
+        Submit Rating & Exit to Main Screen
+      </button>
+    </div>
+  </div>
+
   <script>
     const q = new URLSearchParams(window.location.search);
+    const capName = q.get("captainName") || "Ramesh Kumar";
+
     document.getElementById("rPassenger").textContent = q.get("passenger") || "Sujay D";
     document.getElementById("rRideSub").textContent = `Ride ID: ${q.get("rideId") || "RPD-4182"} • Txn: ${q.get("txId") || "TXN-894210"}`;
     document.getElementById("rRoute").textContent = `${q.get("pickup") || "Peenya"} → ${q.get("drop") || "Indiranagar"}`;
     document.getElementById("rDistance").textContent = `${q.get("distance") || "15.6"} km`;
-    document.getElementById("rCapVeh").textContent = `${q.get("captainName") || "Ramesh Kumar"} (${q.get("vehicle") || "Bike"})`;
+    document.getElementById("rCapVeh").textContent = `${capName} (${q.get("vehicle") || "Bike"})`;
     document.getElementById("rMode").textContent = q.get("mode") || "UPI";
     document.getElementById("rFare").textContent = `₹${q.get("fare") || "124.20"}`;
+    document.getElementById("modalCapText").textContent = `How was your ride with Captain ${capName}?`;
+
+    let selectedStars = 0;
+
+    function setRating(stars) {
+      selectedStars = stars;
+      document.getElementById("ratingErr").style.display = "none";
+      const btns = document.querySelectorAll(".star-btn");
+      btns.forEach((btn, i) => {
+        btn.classList.toggle("active", i < stars);
+      });
+    }
+
+    function submitRatingAndExit() {
+      if (selectedStars < 1 || selectedStars > 5) {
+        document.getElementById("ratingErr").style.display = "block";
+        return;
+      }
+      // Exit back to main screen (index.html)
+      window.location.href = "index.html";
+    }
 
     let idx = 0;
     const stages = [
       { label: "Trip Stage: OTP Verified — Heading Toward Drop", pct: "25%" },
       { label: "Trip Stage: Mid-Route Corridor Progress", pct: "65%" },
-      { label: "Trip Stage: Arriving at Drop Destination", pct: "100%" }
+      { label: "Trip Stage: Arrived at Drop Destination — Ride Finished!", pct: "100%" }
     ];
 
-    setInterval(() => {
-      idx = (idx + 1) % stages.length;
+    const tripTimer = setInterval(() => {
+      idx++;
+      if (idx >= stages.length) {
+        clearInterval(tripTimer);
+        return;
+      }
       document.getElementById("tripStageLabel").textContent = stages[idx].label;
       document.getElementById("tripPctLabel").textContent = `${stages[idx].pct} Completed`;
       document.getElementById("tripBar").style.width = stages[idx].pct;
-    }, 3000);
+
+      // Once ride is finished, open the rating pop-up modal
+      if (idx === stages.length - 1) {
+        clearInterval(tripTimer);
+        setTimeout(() => {
+          document.getElementById("ratingModal").classList.add("open");
+        }, 900);
+      }
+    }, 2200);
   </script>
 </body>
-
 </html>

@@ -1,125 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Captain Tracking System — Rapido</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    body {
-      background: #F6F8FC;
-      color: #14171F;
-      min-height: 100vh;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #F6F8FC; color: #14171F; min-height: 100vh; }
     header {
-      background: #14171F;
-      color: #FFFFFF;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #14171F; color: #FFFFFF; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    .badge {
-      background: #F9C935;
-      color: #14171F;
-      font-weight: 800;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-    }
-
+    .badge { background: #F9C935; color: #14171F; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px; }
+    .container { max-width: 820px; margin: 2rem auto; padding: 0 1.25rem; }
     .card {
-      background: #FFFFFF;
-      border-radius: 20px;
-      padding: 1.75rem;
-      box-shadow: 0 12px 32px rgba(20, 23, 31, 0.06);
-      border: 1px solid #E2E8F0;
+      background: #FFFFFF; border-radius: 20px; padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(20, 23, 31, 0.06); border: 1px solid #E2E8F0;
     }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .status-pill {
-      background: #ECFDF5;
-      color: #059669;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-    }
-
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin: 1.25rem 0;
-    }
-
-    @media (max-width: 600px) {
-      .cap-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .info-box {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 1rem;
-    }
-
-    .info-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: #64748B;
-      font-weight: 700;
-    }
-
-    .info-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-top: 0.25rem;
-    }
-
-    .progress-track {
-      background: #E2E8F0;
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 1rem 0 0.5rem;
-    }
-
-    .progress-fill {
-      background: #F9C935;
-      height: 100%;
-      width: 35%;
-      transition: width 0.6s ease;
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .status-pill { background: #ECFDF5; color: #059669; font-weight: 800; font-size: 0.85rem; padding: 0.4rem 0.85rem; border-radius: 999px; }
+    .cap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.25rem 0; }
+    @media (max-width: 600px) { .cap-grid { grid-template-columns: 1fr; } }
+    .info-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1rem; }
+    .info-label { font-size: 0.75rem; text-transform: uppercase; color: #64748B; font-weight: 700; }
+    .info-val { font-size: 1.05rem; font-weight: 800; margin-top: 0.25rem; }
+    .progress-track { background: #E2E8F0; height: 10px; border-radius: 999px; overflow: hidden; margin: 1rem 0 0.5rem; }
+    .progress-fill { background: #F9C935; height: 100%; width: 35%; transition: width 0.6s ease; }
+    .redirect-notice {
+      margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 12px;
+      background: #FFFBEB; border: 1.5px solid #F9C935; color: #14171F;
+      font-weight: 700; font-size: 0.9rem; text-align: center; display: none;
     }
   </style>
 </head>
-
 <body>
   <header>
     <div><span class="badge">rapido</span> <strong style="margin-left:0.5rem;">Captain Tracking System</strong></div>
@@ -141,11 +55,12 @@
           <span id="etaText">Captain arriving at pickup in ~3 mins</span>
           <span id="distToPickup">2.1 km away</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="capBar"></div>
-        </div>
-        <p style="font-size:0.8rem; color:#64748B;" id="capTelemetry">GPS Telemetry: Live • Share OTP <strong
-            id="otpVal">4829</strong> upon arrival</p>
+        <div class="progress-track"><div class="progress-fill" id="capBar"></div></div>
+        <p style="font-size:0.8rem; color:#64748B;" id="capTelemetry">GPS Telemetry: Live • Share OTP <strong id="otpVal">4829</strong> upon arrival</p>
+      </div>
+
+      <div id="redirectNotice" class="redirect-notice">
+        Captain has arrived! OTP verified — redirecting to Ride Tracking System...
       </div>
 
       <div class="cap-grid">
@@ -199,15 +114,27 @@
       { eta: "Captain has arrived at pickup location", dist: "0.0 km away", pct: "100%", status: "Arrived at Pickup" }
     ];
 
-    setInterval(() => {
-      step = (step + 1) % stages.length;
+    const timer = setInterval(() => {
+      step++;
+      if (step >= stages.length) {
+        clearInterval(timer);
+        return;
+      }
       const s = stages[step];
       document.getElementById("etaText").textContent = s.eta;
       document.getElementById("distToPickup").textContent = s.dist;
       document.getElementById("capBar").style.width = s.pct;
       document.getElementById("capStatus").textContent = s.status;
-    }, 3000);
+
+      // Once Captain has arrived, automatically redirect to Ride Tracking
+      if (step === stages.length - 1) {
+        clearInterval(timer);
+        document.getElementById("redirectNotice").style.display = "block";
+        setTimeout(() => {
+          window.location.href = `ride-tracking.html${window.location.search}`;
+        }, 2000);
+      }
+    }, 2200);
   </script>
 </body>
-
 </html>
